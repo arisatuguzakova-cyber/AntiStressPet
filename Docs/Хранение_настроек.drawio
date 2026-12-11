@@ -1,0 +1,225 @@
+<mxfile host="app.diagrams.net" modified="2026-10-15T05:30:00.000Z" agent="AntiStressPet" version="22.1.0" type="device">
+  <diagram id="settings-flow" name="1. Сохранение настроек">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="t1" value="Сохранение и загрузка настроек питомца" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="30" width="560" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="b1" value="Пользователь меняет настройки&#xa;(звук / громкость / спрятать)&#xa;или выходит из приложения" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="260" y="100" width="400" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="b1" target="b2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="b2" value="Программа вызывает AppSettings.Save()&#xa;и записывает JSON на диск" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="260" y="220" width="400" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="b3" value="Файл на диске&#xa;&#xa;%LocalAppData%\AntiStressPet\settings.json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="260" y="330" width="400" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="b4" value="Выключение ноутбука / закрытие приложения&#xa;Файл остаётся на диске" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="260" y="460" width="400" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeWidth=2;" edge="1" parent="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="b5" value="Новый запуск → AppSettings.Load()&#xa;настройки восстанавливаются&#xa;(звук, громкость, позиция, видимость)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="570" width="400" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="when" value="Когда вызывается Save()" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="700" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="whenbox" value="• Окно «Настройки» → кнопка «Сохранить»&#xa;• Трей / ПКМ: переключить звук&#xa;• Трей / ПКМ: спрятать / показать питомца&#xa;• Выход из приложения (сохраняется позиция)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="100" y="740" width="420" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="path" value="Путь к файлу" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="700" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pathbox" value="C:\Users\&lt;имя&gt;\AppData\Local\&#xa;AntiStressPet\settings.json&#xa;&#xa;Класс: Models\AppSettings.cs&#xa;Методы: Load() / Save()" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="560" y="740" width="360" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="json-file" name="2. Файл settings.json">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="t2" value="Структура файла settings.json" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="500" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="jsonbox" value="{&#xa;  &quot;SoundEnabled&quot;: true,&#xa;  &quot;Volume&quot;: 0.7,&#xa;  &quot;LastLeft&quot;: 842.5,&#xa;  &quot;LastTop&quot;: 610.0,&#xa;  &quot;PetVisible&quot;: true&#xa;}" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=20;fontFamily=Courier New;fontSize=15;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="360" height="220" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ex" value="Пример содержимого&#xa;(как пишет программа)" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#666666;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="330" width="360" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f1" value="SoundEnabled&#xa;bool&#xa;&#xa;Звук включён / выключен&#xa;По умолчанию: true" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="90" width="220" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f2" value="Volume&#xa;double 0.0 … 1.0&#xa;&#xa;Громкость (0.7 = 70%)&#xa;По умолчанию: 0.7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="90" width="220" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f3" value="LastLeft / LastTop&#xa;double&#xa;&#xa;Позиция окна питомца&#xa;на экране (DIP)&#xa;NaN = ещё не сохраняли" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="210" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f4" value="PetVisible&#xa;bool&#xa;&#xa;Питомец на столе&#xa;или спрятан в трей&#xa;По умолчанию: true" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="210" width="220" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note2" value="Кто меняет поля" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="400" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="who" value="SoundEnabled — окно настроек, меню ПКМ, трей&#xa;Volume — только окно «Настройки» (слайдер)&#xa;LastLeft / LastTop — автоматически при выходе&#xa;PetVisible — «Спрятать» / «Показать» (ПКМ или трей)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="440" width="880" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="def" value="Если файла нет или он повреждён → Load() создаёт настройки по умолчанию&#xa;(звук вкл, громкость 70%, питомец виден, позиция — правый низ экрана)." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="580" width="880" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="pet-behavior" name="3. Чем занят питомец">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="t3" value="Состояния питомца (PetState) и чем он занят" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="600" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="Sit — Сидит&#xa;&#xa;Дышит, покачивается&#xa;Случайно (~55%) → Run&#xa;Звук: нет" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2" value="Run — Бегает&#xa;&#xa;Идёт к случайной точке&#xa;У края разворачивается&#xa;Звук: sfx_run (цикл)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="90" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s3" value="Sleep — Спит&#xa;&#xa;После 5 мин без кликов&#xa;или «Уложить спать»&#xa;Звук: sfx_sleep (цикл)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="90" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s4" value="Dragged — Таскают&#xa;&#xa;ЛКМ зажать и тянуть&#xa;Следует за курсором&#xa;Спрайт: jump" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="250" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s5" value="Falling — Падает&#xa;&#xa;После отпускания ЛКМ&#xa;Кувырок вниз&#xa;Звук приземления: sfx_land" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="250" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s6" value="ClickReact — Реакция&#xa;&#xa;Короткий клик ЛКМ&#xa;Подпрыгивает&#xa;Звук: sfx_click (мяу)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="250" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flowt" value="Переходы" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="400" width="200" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="flow" value="Sit ⇄ Run — каждые ~4 сек таймер поведения (случайно)&#xa;Sit / Run → Sleep — 5 минут без взаимодействия&#xa;ЛКМ тянуть → Dragged → Falling → Sit (+ sfx_land)&#xa;ЛКМ клик → ClickReact → Sit (+ sfx_click)&#xa;Клик по Sleep → просыпается → Sit (+ sfx_click)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="440" width="680" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lim" value="Ограничения: только рабочая область монитора (без панели задач), отступ 8 px от краёв." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="610" width="680" height="50" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="functions-ui" name="4. Функции и настройки пользователя">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="t4" value="Функции программы и что видит пользователь" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="20" width="620" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fn_t" value="Основные функции (код)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fn" value="AppSettings.Load() / Save() — чтение и запись JSON&#xa;SetState(PetState) — смена поведения и анимации&#xa;ShowPet() / HidePet() — видимость + Save&#xa;ToggleSound() — вкл/выкл звука + Save&#xa;OpenSettings() — окно настроек&#xa;ExitApp() — сохранить позицию и выйти&#xa;SoundService: PlayClick, PlayLand, StartRunLoop, StartSleepLoop&#xa;ClampToWorkArea — не уходить за край / панель задач" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="480" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ui_t" value="Что видит пользователь на экране" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="70" width="350" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ui" value="• Кот без рамки, всегда поверх окон&#xa;• Иконка в системном трее (у часов)&#xa;• Нет окна в панели задач&#xa;• Анимации: сидит / бегает / спит /&#xa;  прыжок / реакция на клик" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="105" width="360" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mouse_t" value="Управление мышью" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mouse" value="ЛКМ клик — мяу + короткая реакция&#xa;ЛКМ тянуть — таскать кота&#xa;Отпустить — падение + звук приземления&#xa;ПКМ по коту — контекстное меню" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="365" width="420" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pcm_t" value="Меню ПКМ по коту" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="330" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pcm" value="Спрятать&#xa;Звук: вкл / выкл&#xa;Уложить спать&#xa;Настройки…&#xa;Выход" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="365" width="200" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tray_t" value="Меню трея" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="330" width="200" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tray" value="Показать / спрятать&#xa;Звук: вкл / выкл&#xa;Настройки…&#xa;Выход&#xa;&#xa;Двойной клик по иконке&#xa;= показать питомца" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="365" width="200" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="set_t" value="Окно «Настройки» — что может настроить пользователь" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="500" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="set" value="☑ Звук включён — галочка&#xa;Громкость — слайдер 0%…100% (внутри 0.0…1.0)&#xa;&#xa;Кнопки:&#xa;  «Проверить звук» — пробное мяуканье с текущими значениями формы&#xa;  «Отмена» — закрыть без сохранения&#xa;  «Сохранить» — записать SoundEnabled + Volume в settings.json&#xa;&#xa;Позицию и видимость пользователь настраивает не здесь:&#xa;  позиция — перетаскиванием кота (сохраняется при выходе)&#xa;  видимость — «Спрятать» / «Показать» в меню" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="555" width="900" height="220" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

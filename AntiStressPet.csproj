@@ -1,4 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -10,12 +11,33 @@
     <AssemblyName>AntiStressPet</AssemblyName>
     <RootNamespace>AntiStressPet</RootNamespace>
     <Product>Антистресс-питомец</Product>
-    <Version>0.4.1</Version>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);1591</NoWarn>
+    <Version>1.0.0</Version>
   </PropertyGroup>
+
   <ItemGroup>
     <Resource Include="Assets\*.png" />
     <Resource Include="Assets\app.ico" />
+    <Content Include="Assets\sfx_click.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Assets\sfx_click_alt.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Assets\sfx_run.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Assets\sfx_sleep.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Assets\sfx_land.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <EmbeddedResource Include="Assets\sfx_click.wav" LogicalName="sfx_click.wav" />
+    <EmbeddedResource Include="Assets\sfx_click_alt.wav" LogicalName="sfx_click_alt.wav" />
+    <EmbeddedResource Include="Assets\sfx_run.wav" LogicalName="sfx_run.wav" />
+    <EmbeddedResource Include="Assets\sfx_sleep.wav" LogicalName="sfx_sleep.wav" />
+    <EmbeddedResource Include="Assets\sfx_land.wav" LogicalName="sfx_land.wav" />
+    <None Include="Assets\SOUNDS_CREDITS.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <Target Name="CopySfxToPublish" AfterTargets="Publish">
+    <MakeDir Directories="$(PublishDir)Assets" />
+    <Copy SourceFiles="Assets\sfx_click.wav;Assets\sfx_click_alt.wav;Assets\sfx_run.wav;Assets\sfx_sleep.wav;Assets\sfx_land.wav;Assets\SOUNDS_CREDITS.txt" DestinationFolder="$(PublishDir)Assets" SkipUnchangedFiles="false" />
+  </Target>
+
 </Project>
+
