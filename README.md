@@ -7,6 +7,16 @@
 
 Виртуальный кот на рабочем столе Windows: прозрачное окно без рамки, поверх всех программ. Сидит, бегает, спит, его можно таскать и ронять. Звуки, трей и настройки сохраняются после выключения компьютера.
 
+## Скачать (без установки .NET)
+
+**[Скачать AntiStressPet 1.0.0 для Windows](https://github.com/arisatuguzakova-cyber/AntiStressPet/releases/latest)**
+
+1. На странице Releases скачайте `AntiStressPet-win-x64.zip`
+2. Распакуйте архив (файл `.exe` и папка `Assets` должны лежать рядом)
+3. Запустите `AntiStressPet.exe`
+
+.NET ставить не нужно. Нужен только Windows 10/11, 64-bit.
+
 <p align="center">
   <img src="Assets/sit_sheet.png" alt="Спрайт питомца: два кадра сидения" width="256" />
 </p>
@@ -39,9 +49,9 @@
 
 ## Требования
 
-- Windows 10 или 11
-- **Запуск готового exe — без установки .NET** (рантайм уже внутри сборки)
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) нужен только тем, кто собирает проект из исходников
+- Windows 10 или 11 (64-bit)
+- Готовый zip из Releases — **без установки .NET**
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) нужен только если собираете код сами
 
 ## Запуск готовой программы
 
