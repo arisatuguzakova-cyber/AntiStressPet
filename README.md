@@ -5,61 +5,73 @@
 [![Windows](https://img.shields.io/badge/OS-Windows%2010%2F11-blue)](https://www.microsoft.com/windows)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Виртуальный кот на рабочем столе Windows: прозрачное окно без рамки, поверх всех программ. Сидит, бегает, спит, его можно таскать и ронять. Звуки, трей и настройки сохраняются после выключения компьютера.
-
-## Скачать 
-
-**[Скачать AntiStressPet 1.0.0 для Windows](https://github.com/arisatuguzakova-cyber/AntiStressPet/releases/latest)**
-
-1. На странице Releases скачайте `AntiStressPet-win-x64.zip`
-2. Распакуйте архив (файл `.exe` и папка `Assets` должны лежать рядом)
-3. Запустите `AntiStressPet.exe`
-
+Виртуальный кот на рабочем столе Windows. Прозрачное окно без рамки, поверх программ: сидит, бегает, спит, его можно таскать и ронять. Настройки не сбрасываются после выключения ПК.
 
 <p align="center">
-  <img src="Assets/sit_sheet.png" alt="Спрайт питомца: два кадра сидения" width="256" />
+  <img src="Assets/sit_sheet.png" alt="Спрайт питомца" width="256" />
+  &nbsp;
+  <img src="Assets/sleep_sheet.png" alt="Спрайт сна" width="256" />
 </p>
 
-<p align="center"><i>Пиксельный кот из <code>Assets/</code> — без фона, поверх окон.</i></p>
+---
+
+## Для преподавателя — с чего начать
+
+1. **Запустить программу** (без установки .NET):  
+   [Releases → AntiStressPet 1.0.0](https://github.com/arisatuguzakova-cyber/AntiStressPet/releases/latest)  
+   скачать `AntiStressPet-win-x64.zip` → распаковать → `AntiStressPet.exe`
+2. **Прочитать карту проекта:** [Docs/Для_преподавателя.md](Docs/Для_преподавателя.md)
+3. **Сверить с ТЗ:** [Docs/ТЗ_AntiStressPet.docx](Docs/ТЗ_AntiStressPet.docx) и [Docs/Проверка_приёмки.md](Docs/Проверка_приёмки.md)
+4. **Посмотреть код по ролям:** таблица ниже
+5. **История работы:** вкладка [Commits](https://github.com/arisatuguzakova-cyber/AntiStressPet/commits/master) — части от каркаса к полной логике
+
+| Что проверить | Файл |
+| --- | --- |
+| Прозрачное окно | [`MainWindow.xaml`](MainWindow.xaml) |
+| MVVM, сон через 5 мин | [`ViewModels/PetViewModel.cs`](ViewModels/PetViewModel.cs) |
+| Анимации WPF, мышь, падение | [`MainWindow.xaml.cs`](MainWindow.xaml.cs) |
+| Константы, Save/Load, журнал ошибок | [`Models/AppSettings.cs`](Models/AppSettings.cs) |
+| Звук | [`Services/SoundService.cs`](Services/SoundService.cs) |
+| Трей | [`Services/TrayService.cs`](Services/TrayService.cs) |
+| Настройки громкости | [`SettingsWindow.xaml`](SettingsWindow.xaml) |
+
+Полный список документов: [Docs/README.md](Docs/README.md).
+
+---
 
 ## Возможности
 
-- Прозрачное окно (`WindowStyle=None`, `AllowsTransparency=True`), всегда поверх других окон
+- Прозрачное окно (`WindowStyle=None`, `AllowsTransparency=True`), поверх всех окон
 - Состояния: сидит, бегает, спит, таскается, падает, реакция на клик
-- Автоповедение: сидит ↔ бегает; после 5 минут без действий — спит
-- Звуки: клик (два звука по очереди), бег, сон, падение
-- Иконка в трее: показать / спрятать, звук, настройки, выход
-- Окно настроек: звук и громкость
-- Настройки в `%LocalAppData%\AntiStressPet\settings.json`
-- **MVVM**: логика в `PetViewModel`, отрисовка в `MainWindow`
-- Если файл настроек повреждён — `MessageBox` и запись в `errors.log`
+- Сидит ↔ бегает по таймеру; сон после 5 минут без действий
+- Звуки клика (два по очереди), бега, сна, падения
+- Трей: показать / спрятать, звук, настройки, выход
+- Настройки: `%LocalAppData%\AntiStressPet\settings.json`
+- MVVM: логика в `PetViewModel`, отрисовка в `MainWindow`
+- Повреждённый JSON: `MessageBox` и `errors.log`
 
 ## Управление
 
 | Действие | Результат |
 | --- | --- |
-| Клик ЛКМ | Звук «тыка» или альтернативный — по очереди; короткая анимация |
+| Клик ЛКМ | Звук клика (по очереди два файла) и анимация |
 | Клик по спящему | Просыпается |
-| Зажать ЛКМ и тащить | Кот летит за курсором |
-| Отпустить ЛКМ | Падает вниз, звук приземления |
-| ПКМ по коту | Меню: спрятать, звук, уложить спать, настройки, выход |
-| Иконка у часов | То же меню |
-| Ничего не делать 5 мин | Засыпает |
+| Зажать ЛКМ и тащить | Летит за курсором |
+| Отпустить ЛКМ | Падает, звук приземления |
+| ПКМ / иконка у часов | Меню |
+| 5 минут без действий | Спит |
 
-## Требования
+## Скачать
 
-- Windows 10 или 11 (64-bit)
-- Готовый zip из Releases 
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) нужен только если собираете код сами
+**[Скачать AntiStressPet 1.0.0 для Windows](https://github.com/arisatuguzakova-cyber/AntiStressPet/releases/latest)**
 
-## Запуск готовой программы
+Пользователю .NET не нужен.
 
-```powershell
-dotnet publish -c Release -o .\publish
-```
+1. Скачать `AntiStressPet-win-x64.zip`
+2. Распаковать так, чтобы `AntiStressPet.exe` и папка `Assets` были рядом
+3. Запустить exe
 
-
-Из исходников (для разработки):
+Сборка из исходников (нужен [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)):
 
 ```powershell
 git clone https://github.com/arisatuguzakova-cyber/AntiStressPet.git
@@ -67,37 +79,37 @@ cd AntiStressPet
 dotnet run -c Release
 ```
 
-## Где лежат данные
+Автономный exe:
 
-| Что | Где |
-| --- | --- |
-| Звук, громкость, позиция, видимость | `%LocalAppData%\AntiStressPet\settings.json` |
-| Журнал ошибок | `%LocalAppData%\AntiStressPet\errors.log` |
-| Текущее состояние (сидит / бегает / спит) | Только в памяти — после запуска снова «сидит» |
-| Спрайты и звуки | `Assets/` в репозитории |
+```powershell
+dotnet publish -c Release -o .\publish
+```
 
-`Win + R` → `%LocalAppData%\AntiStressPet`
+Подробности: [Docs/Инструкция_по_сборке.md](Docs/Инструкция_по_сборке.md).
 
 ## Архитектура
 
 ```
-View            MainWindow, SettingsWindow     спрайты, анимации, мышь, UI
-ViewModel       ViewModels/PetViewModel        состояния, простой, Save()
-Model           Models/AppSettings             JSON на диск
-Services        SoundService, TrayService      звук (NAudio), иконка трея
+View        MainWindow, SettingsWindow     спрайты, Storyboard, мышь
+ViewModel   PetViewModel                   состояния, простой, Persist()
+Model       AppSettings                    JSON на диск
+Services    SoundService, TrayService      NAudio, NotifyIcon
 ```
 
-Пути к файлу настроек и значения по умолчанию — `private const` / `public const`.
+Пути и значения по умолчанию — константы в `AppSettings`.  
+Состояние «сидит / бегает / спит» в файл **не** пишется (только в памяти).
+
+Блок-схемы: [поведение](Docs/Блок_схема_приложения.drawio) · [хранение настроек](Docs/Хранение_настроек.drawio) (открыть в [draw.io](https://app.diagrams.net/)).
 
 ## Структура репозитория
 
 ```
 AntiStressPet/
-├── Assets/                 спрайты PNG, звуки WAV, иконка
-├── Docs/                   ТЗ, руководства, блок-схемы
+├── Assets/                      спрайты PNG, звуки WAV, иконка
+├── Docs/                        ТЗ, руководства, схемы, приёмка
 ├── Models/AppSettings.cs
 ├── ViewModels/PetViewModel.cs
-├── Services/               звук и трей
+├── Services/                    звук и трей
 ├── MainWindow.xaml[.cs]
 ├── SettingsWindow.xaml[.cs]
 ├── PetState.cs
@@ -105,13 +117,6 @@ AntiStressPet/
 └── README.md
 ```
 
-## Документы
-
-- [Техническое задание](Docs/ТЗ_AntiStressPet.docx)
-- [Руководство пользователя](Docs/Руководство_пользователя.md)
-- [Инструкция по сборке](Docs/Инструкция_по_сборке.md)
-- [Части проекта](Docs/Части_проекта.txt)
-
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE).
+MIT — [LICENSE](LICENSE).
