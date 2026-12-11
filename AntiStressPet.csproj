@@ -10,7 +10,9 @@
     <AssemblyName>AntiStressPet</AssemblyName>
     <RootNamespace>AntiStressPet</RootNamespace>
     <Product>Антистресс-питомец</Product>
-    <Version>0.4.0</Version>
+    <Version>0.4.1</Version>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\*.png" />
