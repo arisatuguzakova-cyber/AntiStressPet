@@ -40,25 +40,24 @@
 ## Требования
 
 - Windows 10 или 11
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) — сборка из исходников
-- Для запуска «лёгкого» exe — [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
-- Self-contained сборка (команда ниже) рантайм отдельно не требует
+- **Запуск готового exe — без установки .NET** (рантайм уже внутри сборки)
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) нужен только тем, кто собирает проект из исходников
 
-## Запуск из исходников
+## Запуск готовой программы
+
+```powershell
+dotnet publish -c Release -o .\publish
+```
+
+Двойной клик по `publish\AntiStressPet.exe`. Окно «You must install .NET Desktop Runtime» появляться не должно.
+
+Из исходников (для разработки):
 
 ```powershell
 git clone https://github.com/arisatuguzakova-cyber/AntiStressPet.git
 cd AntiStressPet
 dotnet run -c Release
 ```
-
-Автономная сборка (двойной клик, без установки .NET):
-
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -o .\publish
-```
-
-Откройте `publish\AntiStressPet.exe`. Если обычный exe просит «Install .NET Desktop Runtime» — используйте эту команду.
 
 ## Где лежат данные
 

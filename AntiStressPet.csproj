@@ -12,6 +12,11 @@
     <RootNamespace>AntiStressPet</RootNamespace>
     <Product>Антистресс-питомец</Product>
     <Version>1.0.0</Version>
+    <!-- Готовая программа несёт .NET внутри: пользователю runtime ставить не нужно -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>
