@@ -10,3 +10,9 @@ publish-standalone/
 *.stub.tmp
 *.xlsx
 *.xlsm
+lecture-game/
+_lecture_extract.txt
+_names.txt
+_prev_hw.txt
+*.xml
+!Directory.Build.props
